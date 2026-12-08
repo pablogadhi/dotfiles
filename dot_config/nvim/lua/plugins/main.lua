@@ -98,4 +98,25 @@ return {
       smear_insert_mode = true,
     },
   },
+
+  {
+    "obsidian-nvim/obsidian.nvim",
+    version = "*", -- use latest release, remove to use latest commit
+    lazy = false, -- `keys` would otherwise lazy-load it and hide :Obsidian until first use
+    keys = {
+      { "<leader>fo", "<cmd>Obsidian quick_switch<cr>", desc = "Find Note (Obsidian)" },
+      { "<leader>so", "<cmd>Obsidian search<cr>", desc = "Grep Notes (Obsidian)" },
+    },
+    ---@module 'obsidian'
+    ---@type obsidian.config
+    opts = {
+      legacy_commands = false, -- this will be removed in 4.0.0
+      workspaces = {
+        {
+          name = "personal",
+          path = "~/Documents/Obsidian Vault",
+        },
+      },
+    },
+  },
 }
